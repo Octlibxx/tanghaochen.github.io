@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tang Haochen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --space-black: #050508;
+            --deep-blue: #0a0e1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--space-black);
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        /* Deep space background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at top, rgba(20, 30, 60, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(40, 20, 60, 0.3) 0%, transparent 40%),
+                var(--space-black);
+            z-index: -2;
+        }
+        
+        /* Stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+        
+        /* Rainbow Moon - Coldplay Moon Music */
+        .rainbow-moon {
+            position: fixed;
+            top: 60px;
+            right: 60px;
+            width: 60px;
+            height: 60px;
+            z-index: 10;
+            animation: rotate 20s linear infinite;
+            cursor: pointer;
+        }
+        
+        .rainbow-moon svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Floating hearts - Mylo Xyloto style */
+        .floating-heart {
+            position: fixed;
+            font-size: 1.5rem;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            animation: float-up 15s infinite ease-in-out;
+        }
+        
+        @keyframes float-up {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.1; }
+            50% { transform: translateY(-30px) rotate(10deg); opacity: 0.2; }
+        }
+        
+        .heart-1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .heart-2 { top: 60%; right: 15%; animation-delay: -5s; filter: hue-rotate(45deg); }
+        .heart-3 { bottom: 30%; left: 20%; animation-delay: -10s; filter: hue-rotate(90deg); }
+        
+        /* Container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Custom cursor - Rainbow trail */
+        .cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            transition: transform 0.1s;
+        }
+        
+        .cursor-trail {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.6;
+        }
+        
+        /* Navigation */
+        nav {
+            padding: 3rem 0 4rem;
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 3px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .logo:hover::before {
+            left: 100%;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 4rem 0 5rem;
+            text-align: left;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            color: #fff;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+        
+        /* Content Sections */
+        section {
+            margin-bottom: 5rem;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            gap: 1.5rem;
+        }
+        
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            white-space: nowrap;
+        }
+        
+        .section-heart {
+            color: rgba(255, 100, 150, 0.5);
+            font-size: 0.8rem;
+        }
+        
+        /* About */
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-text a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .about-text a:hover {
+            color: #fff;
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Experience */
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .exp-item {
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .exp-item:first-child {
+            padding-top: 0;
+        }
+        
+        .exp-item:hover {
+            background: rgba(255, 255, 255, 0.01);
+            padding-left: 1rem;
+            padding-right: 1rem;
+            margin: 0 -1rem;
+            border-radius: 4px;
+        }
+        
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            gap: 2rem;
+        }
+        
+        .exp-role {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+        
+        .exp-date {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 400;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        
+        .exp-org {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            font-weight: 400;
+        }
+        
+        .exp-desc {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            max-width: 90%;
+        }
+        
+        /* Publications - Only 3 with links */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pub-item {
+            padding: 2.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .pub-item:first-child {
+            padding-top: 0;
+        }
+        
+        .pub-item:hover {
+            background: rgba(255, 255, 255, 0.01);
+            padding-left: 1rem;
+            margin-left: -1rem;
+            border-left: 2px solid rgba(255, 100, 150, 0.3);
+        }
+        
+        .pub-org {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .pub-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+        
+        .pub-title a {
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.2rem;
+        }
+        
+        .pub-title a:hover {
+            opacity: 0.8;
+            border-bottom-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .pub-desc {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+        
+        .pub-link {
+            font-size: 0.85rem;
+            color: rgba(129, 140, 248, 0.8);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        
+        .pub-link:hover {
+            color: rgba(129, 140, 248, 1);
+        }
+        
+        /* Article Page */
+        .article-header {
+            padding: 2rem 0 4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            color: #fff;
+        }
+        
+        .article-meta {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+        
+        .article-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+        
+        .article-content p {
+            margin-bottom: 2rem;
+        }
+        
+        blockquote {
+            margin: 3rem 0;
+            padding: 0 2rem;
+            border-left: 2px solid rgba(255, 100, 150, 0.4);
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.3rem;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        blockquote::before {
+            content: '♥';
+            position: absolute;
+            top: -10px;
+            left: -5px;
+            color: rgba(255, 100, 150, 0.3);
+            font-size: 1rem;
+        }
+        
+        /* Sector markers - F1 Easter Egg */
+        .sector-marker {
+            display: flex;
+            align-items: center;
+            margin: 4rem 0;
+            gap: 2rem;
+            opacity: 0.12;
+        }
+        
+        .sector-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+        }
+        
+        .sector-label {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 8rem;
+            padding: 3rem 0 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.8rem;
+        }
+        
+        /* Parc Ferme watermark */
+        .parc-ferme {
+            position: fixed;
+            bottom: 30px;
+            right: 40px;
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.03);
+            letter-spacing: 4px;
+            pointer-events: none;
+            z-index: 0;
+            text-transform: uppercase;
+        }
+        
+        /* View Switcher */
+        .view-switcher {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 1000;
+        }
+        
+        .view-switcher button {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.3);
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .view-switcher button:hover,
+        .view-switcher button.active {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+        
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .article-title { font-size: 2rem; }
+            .exp-header { flex-direction: column; gap: 0.5rem; }
+            .footer-content { flex-direction: column; gap: 1.5rem; }
+            .rainbow-moon { top: 20px; right: 20px; width: 40px; height: 40px; }
+            body { cursor: auto; }
+            .cursor, .cursor-trail { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Rainbow Moon - Coldplay Moon Music -->
+    <div class="rainbow-moon" title="Moon Music">
+        <svg viewBox="0 0 100 100">
+            <defs>
+                <linearGradient id="rainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1" />
+                    <stop offset="20%" style="stop-color:#ffbe0b;stop-opacity:1" />
+                    <stop offset="40%" style="stop-color:#3a86ff;stop-opacity:1" />
+                    <stop offset="60%" style="stop-color:#8338ec;stop-opacity:1" />
+                    <stop offset="80%" style="stop-color:#06ffa5;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#ff006e;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <path d="M70 10 A40 40 0 1 0 70 90 A30 30 0 1 1 70 10" fill="url(#rainbow)" opacity="0.8"/>
+        </svg>
+    </div>
+    
+    <!-- Floating Hearts -->
+    <div class="floating-heart heart-1">💕</div>
+    <div class="floating-heart heart-2">💖</div>
+    <div class="floating-heart heart-3">💗</div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    
+    <!-- Parc Ferme -->
+    <div class="parc-ferme">Parc Fermé</div>
+    
+    <!-- View Switcher -->
+    <div class="view-switcher">
+        <button onclick="showPage('home')" class="active" id="btn-home">Home</button>
+        <button onclick="showPage('publications')" id="btn-pub">Work</button>
+    </div>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">THC</a>
+            <div class="nav-links">
+                <a href="#">About</a>
+                <a href="#">Work</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page 1: Home -->
+    <div id="home" class="page-section active">
+        <div class="container">
+            <div class="hero">
+                <h1>Tang<br>Haochen</h1>
+                <p class="hero-subtitle">Philosophy & Economics at UCL. Researching AI alignment and governance.</p>
+            </div>
+
+            <section>
+                <div class="section-header">
+                    <div class="section-line"></div>
+                    <span class="section-title">About</span>
+                    <span class="section-heart">♥</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="about-text">
+                    <p>
+                        I am a penultimate year student at <a href="#">University College London</a>, studying Philosophy and Economics. Currently working on AI alignment and governance research.
+                    </p>
+                    <p>
+                        Top 8% in Bridgewater Forecasting Contest (Global), Active Forecaster at RAND Forecasting Initiative. Previously led research teams at Apart Research and Impact Research Groups.
+                    </p>
+                    <p style="margin-top: 2rem;">
+                        <a href="https://www.linkedin.com/in/haochentang" style="margin-right: 2rem;">LinkedIn →</a>
+                        <a href="https://tanghaochen.com">Main Website ↗</a>
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-header">
+                    <div class="section-line"></div>
+                    <span class="section-title">Experience</span>
+                    <span class="section-heart">♥</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="exp-list">
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Active Forecaster</span>
+                            <span class="exp-date">Dec 2025 — Present</span>
+                        </div>
+                        <div class="exp-org">RAND Forecasting Initiative</div>
+                        <div class="exp-desc">Participating in the RAND Forecasting Initiative to improve predictive accuracy on geopolitical and technological events.</div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Campus Strategist</span>
+                            <span class="exp-date">Nov 2025 — Present</span>
+                        </div>
+                        <div class="exp-org">Perplexity, London</div>
+                        <div class="exp-desc">Part of Perplexity's Growth and Marketing team at UCL for the AI browser, Comet.</div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Transition Mentor</span>
+                            <span class="exp-date">Oct 2025 — Nov 2025</span>
+                        </div>
+                        <div class="exp-org">UCL</div>
+                        <div class="exp-desc">Mentor for Philosophy & Computer Science students transitioning into university.</div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Algorithm Engineer</span>
+                            <span class="exp-date">Jun 2025 — Sep 2025</span>
+                        </div>
+                        <div class="exp-org">Xnurta, Shanghai</div>
+                        <div class="exp-desc">In charge of generative output evaluation (LLM-as-a-Judge) and supervised fine-tuning (SFT) of Xnurta's proprietary AI Agent. Technical collaboration with Aliyun, AWS, and GCP.</div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Research Fellow</span>
+                            <span class="exp-date">Mar 2025 — Jun 2025</span>
+                        </div>
+                        <div class="exp-org">Safe AI London</div>
+                        <div class="exp-desc">Compared and conducted extensive discussions of various technical approaches to AI Alignment, such as differences between PPO and GRPO or between RLHF and RLAIF.</div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Research Lead</span>
+                            <span class="exp-date">Apr 2025 — May 2025</span>
+                        </div>
+                        <div class="exp-org">Apart Research, London</div>
+                        <div class="exp-desc">Proposed the Universal High Income (UHI) Scheme designed to safeguard economic stability in response to an era of advanced automation, along with a comprehensive fiscal policy package to fund this initiative.</div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Research Fellow</span>
+                            <span class="exp-date">Oct 2024 — Jan 2025</span>
+                        </div>
+                        <div class="exp-org">Impact Research Groups (Arcadia), London</div>
+                        <div class="exp-desc">Analysed and meticulously dissected the distinct board governance structures of all the frontier Artificial General Intelligence Labs (Anthropic, DeepMind, Meta, OpenAI, xAI, etc.)</div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Research Assistant</span>
+                            <span class="exp-date">Mar 2024 — Aug 2024</span>
+                        </div>
+                        <div class="exp-org">CORE Econ, London</div>
+                        <div class="exp-desc">Research Assistant in the project team led by Professor Wendy Joan Carlin: The Economy 2.0.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-header">
+                    <div class="section-line"></div>
+                    <span class="section-title">Selected Publications</span>
+                    <span class="section-heart">♥</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="pub-list">
+                    <div class="pub-item">
+                        <div class="pub-org">Apart Research</div>
+                        <h3 class="pub-title">
+                            <a href="https://apartresearch.com/project/economic-feasibility-of-universal-high-income-uhi-in-an-age-of-advanced-automation-jn3g" target="_blank">
+                                Economic Feasibility of Universal High Income (UHI) in an Age of Advanced Automation
+                            </a>
+                        </h3>
+                        <p class="pub-desc">Proposed the UHI Scheme designed to safeguard economic stability and equitable outcomes in response to an era of advanced automation, along with a comprehensive fiscal policy package.</p>
+                        <a href="https://apartresearch.com/project/economic-feasibility-of-universal-high-income-uhi-in-an-age-of-advanced-automation-jn3g" class="pub-link" target="_blank">View Project →</a>
+                    </div>
+
+                    <div class="pub-item">
+                        <div class="pub-org">Impact First (formerly Impact Research Groups)</div>
+                        <h3 class="pub-title">
+                            <a href="https://www.impactfirst.org.uk/research-fellowship" target="_blank">
+                                A High-Level Comparative Analysis of Governance Structures at Frontier AGI Labs
+                            </a>
+                        </h3>
+                        <p class="pub-desc">Awarded 2nd place in the inaugural Impact Research Fellowship. Analysed and dissected the distinct board governance structures of frontier AGI labs including Anthropic, DeepMind, Meta, OpenAI, and xAI.</p>
+                        <a href="https://www.impactfirst.org.uk/research-fellowship" class="pub-link" target="_blank">View Fellowship →</a>
+                    </div>
+
+                    <div class="pub-item">
+                        <div class="pub-org">CORE Econ / UCL</div>
+                        <h3 class="pub-title">
+                            <a href="https://books.core-econ.org/the-economy/index.html" target="_blank">
+                                The Economy 2.0
+                            </a>
+                        </h3>
+                        <p class="pub-desc">Research Assistant in the project team led by Professor Wendy Joan Carlin. Contributed to the development of the open-access economics textbook used by universities worldwide.</p>
+                        <a href="https://books.core-econ.org/the-economy/index.html" class="pub-link" target="_blank">View Textbook →</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Page 2: All Publications -->
+    <div id="publications" class="page-section">
+        <div class="container">
+            <div class="hero" style="padding: 2rem 0 4rem;">
+                <h1 style="font-size: 3.5rem;">Selected<br>Work</h1>
+                <p class="hero-subtitle">Research publications with verified references</p>
+            </div>
+
+            <div class="pub-list">
+                <div class="pub-item">
+                    <div class="pub-org">Apart Research — Research Lead</div>
+                    <h3 class="pub-title">
+                        <a href="https://apartresearch.com/project/economic-feasibility-of-universal-high-income-uhi-in-an-age-of-advanced-automation-jn3g" target="_blank">
+                            Economic Feasibility of Universal High Income (UHI) in an Age of Advanced Automation
+                        </a>
+                    </h3>
+                    <p class="pub-desc">Led the research project proposing the Universal High Income (UHI) Scheme designed to safeguard economic stability and equitable outcomes in response to an era of advanced automation, along with a comprehensive fiscal policy package to fund this initiative. Part of the AGI & Economics Research Sprint.</p>
+                    <a href="https://apartresearch.com/project/economic-feasibility-of-universal-high-income-uhi-in-an-age-of-advanced-automation-jn3g" class="pub-link" target="_blank">View on Apart Research →</a>
+                </div>
+
+                <div class="pub-item">
+                    <div class="pub-org">Impact First — Research Fellow (2nd Place)</div>
+                    <h3 class="pub-title">
+                        <a href="https://www.impactfirst.org.uk/research-fellowship" target="_blank">
+                            A High-Level Comparative Analysis of Governance Structures at Frontier AGI Labs
+                        </a>
+                    </h3>
+                    <p class="pub-desc">Awarded 2nd place in the inaugural Impact Research Fellowship (now Impact First). Conducted a meticulous analysis of the distinct board governance structures of all frontier Artificial General Intelligence Labs including Anthropic, DeepMind, Meta, OpenAI, and xAI.</p>
+                    <a href="https://www.impactfirst.org.uk/research-fellowship" class="pub-link" target="_blank">View Fellowship Details →</a>
+                </div>
+
+                <div class="pub-item">
+                    <div class="pub-org">CORE Econ — Research Assistant</div>
+                    <h3 class="pub-title">
+                        <a href="https://books.core-econ.org/the-economy/index.html" target="_blank">
+                            The Economy 2.0
+                        </a>
+                    </h3>
+                    <p class="pub-desc">Research Assistant in the project team led by Professor Wendy Joan Carlin at UCL. Contributed to the development and production of the open-access economics textbook series used by universities worldwide, focusing on both micro and macro volumes.</p>
+                    <a href="https://books.core-econ.org/the-economy/index.html" class="pub-link" target="_blank">View Textbook →</a>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                <p style="color: rgba(255,255,255,0.3); font-size: 0.9rem; text-align: center;">
+                    All publications listed with verified external links.<br>
+                    For forecasting work, see <a href="https://www.linkedin.com/in/haochentang" style="color: rgba(255,255,255,0.5);">LinkedIn</a> or <a href="https://tanghaochen.com" style="color: rgba(255,255,255,0.5);">main website</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/haochentang" target="_blank">LinkedIn</a>
+                <a href="https://tanghaochen.com" target="_blank">Main Site</a>
+                <a href="mailto:haochen.tang.23@ucl.ac.uk">Email</a>
+            </div>
+            <div class="copyright">© 2025 Tang Haochen</div>
+        </div>
+    </footer>
+
+    <script>
+        // Generate random stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.opacity = Math.random() * 0.5 + 0.1;
+            starsContainer.appendChild(star);
+        }
+
+        // Page Switcher
+        function showPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+            
+            document.querySelectorAll('.view-switcher button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + (pageName === 'publications' ? 'pub' : pageName)).classList.add('active');
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Rainbow cursor trail - Comet effect
+        const cursor = document.getElementById('cursor');
+        const colors = ['#ff006e', '#ffbe0b', '#3a86ff', '#8338ec', '#06ffa5', '#ffffff'];
+        const trails = [];
+        const trailCount = 12;
+        
+        // Create trail elements
+        for (let i = 0; i < trailCount; i++) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.background = colors[i % colors.length];
+            trail.style.width = (8 - i * 0.5) + 'px';
+            trail.style.height = (8 - i * 0.5) + 'px';
+            trail.style.boxShadow = `0 0 ${10 + i * 2}px ${colors[i % colors.length]}`;
+            document.body.appendChild(trail);
+            trails.push({element: trail, x: 0, y: 0});
+        }
+        
+        let mouseX = 0, mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX - 4 + 'px';
+            cursor.style.top = mouseY - 4 + 'px';
+        });
+        
+        // Animate trails with delay (comet effect)
+        function animateTrails() {
+            let prevX = mouseX;
+            let prevY = mouseY;
+            
+            trails.forEach((trail, index) => {
+                const delay = (index + 1) * 0.08;
+                trail.x += (prevX - trail.x) * 0.15;
+                trail.y += (prevY - trail.y) * 0.15;
+                
+                trail.element.style.left = trail.x - parseInt(trail.element.style.width) / 2 + 'px';
+                trail.element.style.top = trail.y - parseInt(trail.element.style.height) / 2 + 'px';
+                trail.element.style.opacity = 1 - (index / trailCount) * 0.7;
+                
+                prevX = trail.x;
+                prevY = trail.y;
+            });
+            
+            requestAnimationFrame(animateTrails);
+        }
+        
+        animateTrails();
+        
+        // Hide cursor when leaving window
+        document.addEventListener('mouseleave', () => {
+            cursor.style.opacity = '0';
+            trails.forEach(t => t.element.style.opacity = '0');
+        });
+        
+        document.addEventListener('mouseenter', () => {
+            cursor.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
